@@ -42,7 +42,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   bool get isEmpty => count == 0;
-  bool get isFull => count == 20; 
+  bool get isFull => count == 10; 
 
   @override
   Widget build(BuildContext context) {
@@ -65,7 +65,7 @@ class _HomePageState extends State<HomePage> {
             isFull ? 'N° Excedido!' : ' Total de pessoas',
             style:TextStyle(
               fontSize: 50,
-              color: Color.fromARGB(255, 29, 36, 9),
+              color:isFull ?  Color.fromARGB(255, 26, 32, 9) :Colors.white,
               fontWeight: FontWeight.w700,
               // letterSpacing: 4, // espaçamento
               ),
@@ -74,13 +74,14 @@ class _HomePageState extends State<HomePage> {
             /* Caso eu queira afastar o texto do botão eu uso:
            entre o texto e a Row 
            SizedBox(heigght:32) */
+
           Padding(
             padding:const EdgeInsets.all(40),
             child: Text(
                count.toString(),
-            style: const TextStyle(
+            style: TextStyle(
             fontSize: 75,
-            color: Color.fromARGB(255, 26, 32, 9),
+            color:isFull ?  Color.fromARGB(255, 26, 32, 9) :Colors.white,
             ),
           ),
         ),
