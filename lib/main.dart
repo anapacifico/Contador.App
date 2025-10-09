@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 void main() {
   runApp(MyApp());
@@ -8,54 +7,83 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
+ @override
   Widget build(BuildContext context) {
-    return const MaterialApp(home: const HomePage());
+    return MaterialApp(
+    debugShowCheckedModeBanner: false, // some com o debug
+    home: HomePage());
   }
 }
 
-class HomePage extends StatelessWidget {
-  const HomePage({super.key});
+class HomePage extends StatefulWidget {
+   const HomePage({super.key});
+
+  @override
+  _HomePageState createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  @override
+
+  int count = 0; 
 
   void decrement() {
-    print('Decrement');
+      setState(() {
+         count--;
+       print(count);
+      });
   }
 
   void increment() {
-    print('increment');
+    setState(() {
+      count++;
+      print(count);
+    });
   }
+
+  bool get isEmpty => count == 0;
+  bool get isFull => count == 20; 
 
   @override
   Widget build(BuildContext context) {
+    print("Build");
     return Scaffold(
       backgroundColor: const Color(0xffFAFFC7),
-      body: Column(
+      body: Container(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/images/fundo.tres.png'),
+            fit:BoxFit.cover
+            )
+        ),
+        child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Text(
-            'Pode entrar',
-            style: TextStyle(
-              fontSize: 30,
-              color: Color.fromARGB(255, 51, 35, 20),
-              fontWeight: FontWeight.w500,
+          Text(
+            isFull ? 'N° Excedido!' : ' Contagem',
+            style:TextStyle(
+              fontSize: 50,
+              color: Color.fromARGB(255, 29, 36, 9),
+              fontWeight: FontWeight.w700,
               // letterSpacing: 4, // espaçamento
+              ),
             ),
-          ),
-          const SizedBox(height:32),
-
+          SizedBox(height:32),
             /* Caso eu queira afastar o texto do botão eu uso:
            entre o texto e a Row 
            SizedBox(heigght:32) */
-           
-
-          const Text(
-            '0',
-            style: TextStyle(
-            fontSize: 50,
-            color: Color.fromARGB(255, 51, 35, 20),
+          Padding(padding:const EdgeInsets.all(40),
+            child: Text(
+               count.toString(),
+            style: const TextStyle(
+            fontSize: 75,
+            color: Color.fromARGB(255, 26, 32, 9),
             ),
           ),
-                    const SizedBox(height:32),
-
+        ),
+        const SizedBox(height:32),
+        
+            
           /* outra opção para afastar o texto é colocar oo widget de texto dentro de um padding
           padding permite que vc dê um espaçamento entre widgets */
 
@@ -79,7 +107,7 @@ class HomePage extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               TextButton(
-              onPressed: decrement,
+              onPressed: isEmpty ? null : decrement,
               style: TextButton.styleFrom(
               backgroundColor: Color(0xffD4D994),
               fixedSize: const Size(100, 50),
@@ -105,13 +133,14 @@ class HomePage extends StatelessWidget {
                 ),
                 child: Text(
                   "Entrou",
-                  style: TextStyle(color: Color(0xFFFA6989), fontSize: 16),
+                style: TextStyle(color: Color(0xFFFA6989), fontSize: 16),
                 ),
-              ),
+              ), 
             ],
           ),
         ],
       ),
+     ),
     );
   }
 }
