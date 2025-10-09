@@ -59,8 +59,10 @@ class _HomePageState extends State<HomePage> {
         child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+
+
           Text(
-            isFull ? 'N° Excedido!' : ' Contagem',
+            isFull ? 'N° Excedido!' : ' Total de pessoas',
             style:TextStyle(
               fontSize: 50,
               color: Color.fromARGB(255, 29, 36, 9),
@@ -72,7 +74,8 @@ class _HomePageState extends State<HomePage> {
             /* Caso eu queira afastar o texto do botão eu uso:
            entre o texto e a Row 
            SizedBox(heigght:32) */
-          Padding(padding:const EdgeInsets.all(40),
+          Padding(
+            padding:const EdgeInsets.all(40),
             child: Text(
                count.toString(),
             style: const TextStyle(
@@ -82,8 +85,7 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
         const SizedBox(height:32),
-        
-            
+       
           /* outra opção para afastar o texto é colocar oo widget de texto dentro de um padding
           padding permite que vc dê um espaçamento entre widgets */
 
@@ -109,7 +111,7 @@ class _HomePageState extends State<HomePage> {
               TextButton(
               onPressed: isEmpty ? null : decrement,
               style: TextButton.styleFrom(
-              backgroundColor: Color(0xffD4D994),
+              backgroundColor: isEmpty ? const Color.fromARGB(255, 246, 255, 205).withOpacity(0.2) : Color(0xffD4D994),
               fixedSize: const Size(100, 50),
               foregroundColor: Color.fromARGB(255, 254, 255, 209),
               shape: RoundedRectangleBorder(
@@ -125,9 +127,9 @@ class _HomePageState extends State<HomePage> {
 
               SizedBox(width: 22), // afasta os botões 
               TextButton(
-                onPressed: increment,
+                onPressed: isFull ? null : increment,
                 style: TextButton.styleFrom(
-                  backgroundColor: Color(0xFffFD1D5),
+                  backgroundColor: isFull ? const Color(0xFFFCDDE1).withOpacity(0.2) : Color(0xFffFD1D5),
                   fixedSize: const Size(100, 50),
                   foregroundColor: Color.fromARGB(255, 255, 237, 248),
                 ),
