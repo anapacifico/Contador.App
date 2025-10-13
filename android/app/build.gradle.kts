@@ -1,41 +1,52 @@
 plugins {
     id("com.android.application")
-    id("kotlin-android")
-    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    kotlin("android")                  // <- substitui id("kotlin-android")
+    // O plugin do Flutter deve vir depois do Android e do Kotlin:
     id("dev.flutter.flutter-gradle-plugin")
 }
 
 android {
     namespace = "com.example.contador"
-    compileSdk = flutter.compileSdkVersion
+
+    // Você pode usar os valores do Flutter, mas recomendo travar números aqui:
+    compileSdk = 34                    // Android 14
+    // Se preferir usar os valores do Flutter, use: compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
-
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
-    }
-
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.example.contador"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
+
+        minSdk = flutter.minSdkVersion                    // Flutter moderno exige 21+
+        targetSdk = 34                 // Exigência do Google Play (>=33); 34 é seguro
+
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
+    // AGP 8+ -> Java 17
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // Ajuste sua assinatura para release antes de subir na Play Store:
+            // signingConfig = signingConfigs.getByName("release")
+            // Provisório para facilitar build local:
             signingConfig = signingConfigs.getByName("debug")
+
+            // (Opcional) Shrink/obfuscate se quiser:
+            // isMinifyEnabled = true
+            // proguardFiles(
+            //     getDefaultProguardFile("proguard-android-optimize.txt"),
+            //     "proguard-rules.pro"
+            // )
         }
+        debug { /* padrão */ }
     }
 }
 
